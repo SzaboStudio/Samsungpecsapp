@@ -955,6 +955,14 @@ const store={
 const S=str=>str.split(',');
 function seed(){
   return {
+  '2026-12':{events:{},emps:[
+    {name:'Szabó András',sheet:171,cells:S('9-17,9-17,9-17,9-17,P,P,9-17,9-17,9-17,9-17,SZ,P,P,9-17,9-17,9-17,9-17,9-17,9-15,P,SZ,SZ,SZ,P,P,P,P,SZ,SZ,SZ,9-14')},
+    {name:'Tratnyek László',sheet:175,cells:S('P,P,9-20,9-20,9-20,10-18,P,P,9-20,9-20,SZ0,P,10-18,9-20,9-20,SZ0,9-20,9-20,9-20,10-18,P,SZ0,9-20,P,P,P,10-18,9-20,9-20,P,SZ0')},
+    {name:'Mihalek Máté',sheet:175,cells:S('9-20,9-20,P,P,9-20,10-18,9-20,9-20,SZ0,P,9-20,9-20,P,SZ0,12-20,9-20,P,9-20,P,P,9-20,9-20,SZ0,P,P,P,10-18,SZ0,12-20,12-20,9-14')},
+    {name:'Zavada Klaudia',sheet:174,cells:S('9-20,12-20,12-20,12-20,P,P,12-20,12-20,12-20,12-20,P,P,10-18,12-20,P,12-20,12-20,P,9-20,10-18,12-20,12-20,12-20,P,P,P,10-18,12-20,P,9-20,9-14')},
+    {name:'Czicza Szabolcs',sheet:128,cells:S('P,P,P,12-20,P,P,P,P,P,9-20,P,P,10-18,P,9-20,9-20,9-20,P,P,10-18,9-20,9-20,9-20,P,P,P,P,P,9-20,9-20,9-14')},
+    {name:'Kankó Krisz',sheet:140,cells:S('9-15,P,9-17,9-17,P,P,9-17,9-17,11-20,9-17,9-20,9-20,P,11-20,9-17,9-17,9-17,9-17,P,P,9-17,9-17,11-20,P,P,P,P,P,P,P,P')}
+  ]},
   '2026-11':{events:{},emps:[
     {name:'Szabó András',sheet:160,cells:S('P,9-17,9-17,9-17,9-17,SZ0,P,P,9-17,9-17,9-17,SZ8,9-17,P,P,9-17,9-17,9-17,9-17,9-17,P,P,9-17,9-17,9-17,9-17,9-17,P,P,9-17')},
     {name:'Tratnyek László',sheet:168,cells:S('P,P,SZ0,P,SZ0,12-20,9-20,P,9-20,12-20,12-20,9-20,12-20,P,P,P,9-20,12-20,9-20,P,P,10-18,9-20,9-20,12-20,12-20,P,9-20,10-18,9-20')},
@@ -1082,7 +1090,7 @@ const findMe=()=>emps().find(e=>e.name===st.me);
 const allNames=()=>{const out=[];Object.keys(st.scheds).sort().forEach(k=>st.scheds[k].emps.forEach(e=>{if(out.indexOf(e.name)<0)out.push(e.name)}));return out};
 const hoursOf=e=>{let h=0;e.cells.forEach(c=>{const p=parseCell(c);if(p.t==='w'||p.t==='sz'||p.t==='b'||p.t==='o')h+=p.h});return Math.round(h*100)/100};
 const countsOf=e=>{const r={w:0,p:0,sz:0,b:0};e.cells.forEach(c=>{const p=parseCell(c);const t=p.t==='o'?'w':p.t;if(r[t]!=null)r[t]++});return r};
-const NORM_OVERRIDE={'2026-10':168,'2026-11':168};
+const NORM_OVERRIDE={'2026-10':168,'2026-11':168,'2026-12':176};
 function normHours(y,m){
   const k=y+'-'+pad(m);if(NORM_OVERRIDE[k]!=null)return NORM_OVERRIDE[k];
   let n=0;for(let d=1;d<=daysIn(y,m);d++){const w=new Date(y,m-1,d).getDay();if(w>0&&w<6)n++}return n*8;
@@ -2142,6 +2150,10 @@ try{
     if(st.scheds['2026-10']){delete st.scheds['2026-10'];ch=true}
     st.scheds['2026-11']=seed()['2026-11'];ch=true;
     store.set('novSeed1',true);
+  }
+  if(!store.get('decSeed1',false)){
+    st.scheds['2026-12']=seed()['2026-12'];ch=true;
+    store.set('decSeed1',true);
   }
   if(!st.scheds[st.ym]){const ks=Object.keys(st.scheds).sort();if(ks.length)st.ym=ks[ks.length-1]}
   if(st.me&&allNames().indexOf(st.me)<0){st.me=null;store.del('me')}
