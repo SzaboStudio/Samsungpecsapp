@@ -307,6 +307,35 @@ main.wide{max-width:1100px}
 .rep-edit{margin-top:10px;background:none;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:6px}
 .rep-edit .ic{width:15px;height:15px}
 .rep-form{margin-top:12px}
+.fin-total{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--work-bg);color:var(--work)}
+.fin-total span{font-weight:700;font-size:13.5px}.fin-total b{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.01em}
+.fin-q{margin:16px 2px 8px;font-weight:800;font-size:14.5px}
+.fin-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fin-opt{display:flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:14px;padding:13px 8px;font-weight:800;font-size:14px;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.fin-opt .ic{width:17px;height:17px}
+.fin-opt:active{transform:scale(.97)}
+.fin-opt.ok.on{background:var(--rest-bg);border-color:var(--rest);color:var(--rest)}
+.fin-opt.short.on{background:var(--sick-bg);border-color:var(--sick);color:var(--sick)}
+.fin-kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fin-kv span{display:flex;flex-direction:column;gap:1px}.fin-kv b{font-size:16px;font-weight:800}.fin-kv small{color:var(--muted);font-weight:600;font-size:12px}
+.fin-state{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:13.5px}
+.fin-state .ic{width:17px;height:17px;flex:none;margin-top:1px}
+.fin-state.ok{background:var(--rest-bg);color:var(--rest)}.fin-state.short{background:var(--sick-bg);color:var(--sick)}
+.fin-state small{display:block;font-weight:600;opacity:.9;margin-top:2px}
+.fin-day{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px}
+.fin-day b{font-family:var(--display);font-size:15.5px;text-align:center;flex:1}
+.fin-day button{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:12px;width:40px;height:38px;display:grid;place-items:center}
+.fin-day button:disabled{opacity:.35}
+.fin-day .ic{width:18px;height:18px}
+.fin-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.fin-sum span{background:var(--surface-2);border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.fin-sum b{font-weight:800;font-size:14px}.fin-sum small{color:var(--muted);font-weight:600;font-size:11.5px}
+.fin-alert{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--sick-bg);color:var(--sick);font-weight:700;font-size:13.5px}
+.rf-row.rf-short{box-shadow:0 0 0 1.5px var(--sick) inset}
+.rf-row.rf-fin{flex-wrap:wrap}
+.rf-sub{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 14px;padding-left:42px;font-size:12.5px;color:var(--muted);font-weight:600}
+.rf-sub b{color:var(--ink);font-weight:800}.rf-sub .bad{color:var(--sick);font-weight:800}.rf-sub .okk{color:var(--rest);font-weight:800}.rf-sub em{flex-basis:100%;font-style:normal;color:var(--ink)}
+.fin-nudge{display:flex;align-items:center;gap:10px}.fin-nudge p{flex:1;margin:0;font-weight:700;font-size:13.5px}
 
 .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:hsl(var(--h) 52% 42%);flex:none}
 
@@ -867,12 +896,14 @@ html[data-season="winter"] #splash .sp-flash{animation:spflash 2.1s ease-out for
 <main id="main">
   <section id="view-schedule" class="view"></section>
   <section id="view-daily" class="view" hidden></section>
+  <section id="view-finance" class="view" hidden></section>
 </main>
 
 <nav class="dock" aria-label="Fő fülek">
   <div class="dock-in" role="tablist">
     <button class="dtab" role="tab" data-act="tab" data-tab="schedule" aria-selected="true"><span data-ico="cal"></span><span class="lbl">Beosztásom</span></button>
     <button class="dtab" role="tab" data-act="tab" data-tab="daily" aria-selected="false"><span data-ico="trend"></span><span class="lbl">Napi adatok</span><span class="dbadge" id="dailyBadge" hidden></span></button>
+    <button class="dtab" role="tab" data-act="tab" data-tab="finance" aria-selected="false"><span data-ico="wallet"></span><span class="lbl">Pénzügy</span><span class="dbadge" id="finBadge" hidden></span></button>
     <span class="dind" id="dind"></span>
   </div>
 </nav>
@@ -939,6 +970,7 @@ const IC={
   sparkle:'<path d="M12 2c.7 5.6 4.4 9.3 10 10-5.6.7-9.3 4.4-10 10-.7-5.6-4.4-9.3-10-10 5.6-.7 9.3-4.4 10-10z"/>',
   trend:'<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
   pin:'<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  wallet:'<path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16.5" cy="14" r="1.3"/>',
   refresh:'<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/>'
 };
 IC.bell='<path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/>';IC.download='<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 21h16"/>';
@@ -1024,7 +1056,7 @@ const label=p=>p.t==='w'?sh(p.s)+'–'+sh(p.e):p.t==='p'?'P':p.t==='sz'?'SZ':p.t
 const longLabel=p=>p.t==='w'?tf(p.s)+'–'+tf(p.e)+' · '+p.h+' ó':p.t==='p'?'Pihenőnap':p.t==='sz'?'Szabadság':p.t==='b'?'Beteg':p.t==='o'?(OTHER_LABELS[p.code]||p.code)+' · '+p.h+' ó':'Nincs adat';
 
 /* ---------- state ---------- */
-const TABS=['schedule','daily'];
+const TABS=['schedule','daily','finance'];
 const MANAGER='Szabó András';
 
 function isPinOk(){try{return sessionStorage.getItem('mgrPinOk')==='1'}catch(e){return false}}
@@ -1033,6 +1065,7 @@ function selectPerson(name){
   st.me=name;if(name)store.set('me',name);else store.del('me');
   fillMeSel();renderActive();updateBadges();
   st.rep.list=(st.rep.outbox||[]).map(x=>Object.assign({id:x.id},x.doc));st.rep.seen=null;st.rep.synced=false;st.rep.open=false;st.rep.draft={};
+  st.fin.list=(st.fin.outbox||[]).map(x=>Object.assign({id:x.id},x.doc));st.fin.seen=null;st.fin.open=false;st.fin.draft={};st.fin.day=null;
   if(name){scheduleCloseReminder(900);refreshReports();syncPushOnOpen()}
 }
 function trySelectPerson(name){
@@ -1189,7 +1222,7 @@ function initSnow(id,n){
   snowLoops[id]=requestAnimationFrame(frame);
 }
 /* ---------- Galaxy / One UI helpers ---------- */
-const TAB_TITLES={schedule:'Beosztásom',daily:'Napi adatok'};
+const TAB_TITLES={schedule:'Beosztásom',daily:'Napi adatok',finance:'Pénzügy'};
 function haptic(p){try{if(navigator.vibrate)navigator.vibrate(p||8)}catch(e){}}
 const SPARK_PATH='M12 2c.7 5.6 4.4 9.3 10 10-5.6.7-9.3 4.4-10 10-.7-5.6-4.4-9.3-10-10 5.6-.7 9.3-4.4 10-10z';
 function starfield(el,n){
@@ -1321,7 +1354,7 @@ function setTab(t,first){
   moveDock();requestAnimationFrame(moveDock);setTimeout(moveDock,480);
   if(!first)window.scrollTo({top:0,behavior:'smooth'});
 }
-function renderTab(t){if(t==='schedule')renderSchedule();else renderDaily()}
+function renderTab(t){if(t==='schedule')renderSchedule();else if(t==='finance')renderFinance();else renderDaily()}
 function renderActive(){if(st.tab==='schedule')renderPane();else renderTab(st.tab)}
 function pickMeHTML(){
   const names=allNames();
@@ -1642,23 +1675,25 @@ function todayShiftOf(name){
   const e=sch.emps.find(x=>x.name===name);if(!e)return {t:''};
   return parseCell(e.cells[new Date().getDate()-1]);
 }
-function closeNeeded(){
+function arNeeded(){
   if(!st.me||st.me===MANAGER)return false;
   const sc=todayShiftOf(st.me);
   return sc.t==='w'&&!repEntry(st.me);
 }
+const closeNeeded=()=>arNeeded()||finNeeded();
 function repNewCount(){
   const seenAt=store.get('rep.seenAt',0),dk=todayKey();
   return (st.rep.list||[]).filter(r=>r.kind==='close'&&r.date===dk&&r.by!==MANAGER&&(r.at||0)>seenAt).length;
 }
 function updateBadges(){
+  finBadgeUpdate();
   const db3=$('#dailyBadge');
   if(!st.me){setBadge(db3,null);return}
   if(st.me===MANAGER){
     const nn=st.tab==='daily'?0:repNewCount();
     setBadge(db3,nn>0?String(nn):null,'ok');return;
   }
-  if(closeNeeded()&&nowHours()>=todayShiftOf(st.me).e-1.5-1e-9){setBadge(db3,'!','warn');return}
+  if(arNeeded()&&nowHours()>=todayShiftOf(st.me).e-1.5-1e-9){setBadge(db3,'!','warn');return}
   setBadge(db3,null);
 }
 function repFormHTML(vals){
@@ -1728,7 +1763,7 @@ function repTeamHTML(){
 }
 function repHTML(){
   if(!st.me)return pickMeHTML();
-  return homeExtras()+(st.me===MANAGER?repTeamHTML():repListHTML());
+  return homeExtras()+(st.me===MANAGER?repTeamHTML():repListHTML()+finNudgeHTML());
 }
 function renderDaily(){
   const el=$('#view-daily');if(!el)return;
@@ -1738,6 +1773,221 @@ function renderDaily(){
 }
 const repTyping=()=>{const a=document.activeElement;return !!(a&&/^rep[FB]$/.test(a.id||''))};
 function afterRepData(){if(st.tab==='daily'&&!repTyping())renderDaily();else updateBadges();updateRepMeta()}
+/* ================= PÉNZÜGY (napi zárás: készpénz, bankkártya, hiány) ================= */
+st.fin={list:[],open:false,seen:null,draft:{},day:null,outbox:store.get('fin.outbox',[]),lastOk:0,lastErr:''};
+st.fin.list=st.fin.outbox.map(x=>Object.assign({id:x.id},x.doc));
+const finId=(n,d)=>n+'_'+d+'_fin';
+const finMap=r=>({id:finId(r.by,r.date),by:r.by,date:r.date,cash:+r.cash,card:+r.card,shortage:!!r.shortage,amount:r.amount==null?null:+r.amount,note:r.note||'',at:r.at});
+const digits=v=>String(v==null?'':v).replace(/[^\d]/g,'');
+const fmtIn=v=>{const d=digits(v);return d?String(parseInt(d,10)).replace(/\B(?=(\d{3})+(?!\d))/g,' '):''};
+const toInt=v=>{const d=digits(v);return d?parseInt(d,10):0};
+const finDay=()=>(st.me===MANAGER&&st.fin.day)||todayKey();
+function finEntry(name,date){const dk=date||todayKey();return (st.fin.list||[]).find(r=>r.by===name&&r.date===dk)}
+function finNeeded(){
+  if(!st.me||st.me===MANAGER)return false;
+  const sc=todayShiftOf(st.me);
+  return sc.t==='w'&&!finEntry(st.me);
+}
+const finTyping=()=>{const a=document.activeElement;return !!(a&&/^fin[CKAN]$/.test(a.id||''))};
+function finNewCount(){
+  const seenAt=store.get('fin.seenAt',0),dk=todayKey();
+  return (st.fin.list||[]).filter(r=>r.date===dk&&r.by!==MANAGER&&(r.at||0)>seenAt);
+}
+function finBadgeUpdate(){
+  const el=$('#finBadge');if(!el)return;
+  if(!st.me){setBadge(el,null);return}
+  if(st.me===MANAGER){
+    if(st.tab==='finance'||finDay()!==todayKey()){setBadge(el,null);return}
+    const n=finNewCount();
+    setBadge(el,n.length?String(n.length):null,n.some(r=>r.shortage)?'warn':'ok');return;
+  }
+  if(finNeeded()&&nowHours()>=todayShiftOf(st.me).e-1.5-1e-9){setBadge(el,'!','warn');return}
+  setBadge(el,null);
+}
+function finFormHTML(v){
+  const total=toInt(v.c)+toInt(v.k),sh=v.s==='short';
+  return `<div class="rep-form fin-form">
+    <label class="f">Készpénz (Ft)<input class="in" id="finC" inputmode="numeric" placeholder="pl. 120 000" autocomplete="off" value="${esc(v.c||'')}"></label>
+    <label class="f" style="margin-top:8px">Bankkártya (Ft)<input class="in" id="finK" inputmode="numeric" placeholder="pl. 340 000" autocomplete="off" value="${esc(v.k||'')}"></label>
+    <div class="fin-total"><span>Összesen</span><b id="finT">${ft(total)}</b></div>
+    <div class="fin-q">Volt hiány a pénztárban?</div>
+    <div class="fin-seg" role="radiogroup" aria-label="Volt hiány?">
+      <button type="button" class="fin-opt ok ${v.s==='ok'?'on':''}" role="radio" aria-checked="${v.s==='ok'}" data-act="finS" data-v="ok">${ic('check')}Minden rendben</button>
+      <button type="button" class="fin-opt short ${sh?'on':''}" role="radio" aria-checked="${sh}" data-act="finS" data-v="short">${ic('alert')}Hiány volt</button>
+    </div>
+    ${sh?`<label class="f" style="margin-top:12px">Hiány összege (Ft)<input class="in" id="finA" inputmode="numeric" placeholder="pl. 2 500" autocomplete="off" value="${esc(v.a||'')}"></label>
+    <label class="f" style="margin-top:8px">Megjegyzés (nem kötelező)<input class="in" id="finN" maxlength="300" placeholder="Mi történt?" autocomplete="off" value="${esc(v.n||'')}"></label>`:''}
+    <div class="btns"><button class="btn primary" style="width:100%;justify-content:center" data-act="finSave">${ic('send')}Pénzügyi zárás beküldése</button></div>
+  </div>`;
+}
+function finStateHTML(r){
+  return r.shortage
+    ?`<div class="fin-state short">${ic('alert')}<div>Hiány: ${ft(r.amount||0)}${r.note?`<small>${esc(r.note)}</small>`:''}</div></div>`
+    :`<div class="fin-state ok">${ic('check')}<div>Minden rendben, nem volt hiány</div></div>`;
+}
+function finStaffHTML(){
+  const sc=todayShiftOf(st.me),entry=finEntry(st.me);
+  const ob=(st.fin.outbox||[]).length;
+  const obHTML=ob?`<div class="rep-sync">${ic('refresh')}<span>${ob} adat még nem ment el</span><button class="btn" data-act="finRefresh">Küldés most</button></div>`:'';
+  if(sc.t!=='w'&&!entry){
+    return `<div class="card offcard reveal"><span class="e">${ic('sun')}</span><h2>Ma nem dolgozol</h2><p class="muted">A pénzügyi zárást azok töltik ki, akik ma műszakban vannak.</p></div>`;
+  }
+  const due=sc.t==='w'&&nowHours()>=sc.e-1.5-1e-9;
+  let tag,body;
+  if(entry){
+    const pending=(st.fin.outbox||[]).some(x=>x.id===finId(entry.by,entry.date));
+    tag=`<span class="tag ${pending?'warn':'p'}">${pending?'Küldés vár':ic('check')+'Leadva'}</span>`;
+    body=st.fin.open?finFormHTML(st.fin.draft)
+      :`<div class="fin-kv"><span><b>${ft(entry.cash)}</b><small>Készpénz</small></span><span><b>${ft(entry.card)}</b><small>Bankkártya</small></span></div>
+        ${finStateHTML(entry)}<button class="rep-edit" data-act="finOpen">${ic('edit')}Szerkesztés</button>`;
+  }else{
+    tag=`<span class="tag ${due?'warn':'n'}">${due?'Esedékes':'Ma este'}</span>`;
+    body=finFormHTML(st.fin.draft);
+  }
+  return `<div class="card reveal"><div class="ch"><span class="ico">${ic('wallet')}</span><div><h3>Pénzügyi zárás</h3><p>Minden este kötelező kitölteni: készpénz, bankkártya és a hiány.${sc.t==='w'?' Műszakod vége: '+tf(sc.e)+'.':''}</p></div></div>
+  ${obHTML}<div class="rep-list"><div class="rep-row ${entry?'done':due?'due':'upcoming'}"><div class="rep-row-h"><span class="rep-slot">Mai zárás</span>${tag}</div>${body}</div></div></div>`;
+}
+const DAYLONG=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];
+function dayFromKey(k){const a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function finMgrHTML(){
+  const dk=finDay(),isToday=dk===todayKey(),dd=dayFromKey(dk);
+  const sch=st.scheds[ymKey(dd)];
+  const names=[];
+  if(sch)sch.emps.forEach(e=>{if(e.name!==MANAGER&&parseCell(e.cells[dd.getDate()-1]).t==='w')names.push(e.name)});
+  const day=(st.fin.list||[]).filter(r=>r.date===dk);
+  day.forEach(r=>{if(r.by!==MANAGER&&names.indexOf(r.by)<0)names.push(r.by)});
+  let cash=0,card=0,shN=0,shSum=0;
+  day.forEach(r=>{cash+=r.cash||0;card+=r.card||0;if(r.shortage){shN++;shSum+=r.amount||0}});
+  const done=names.filter(n=>day.some(r=>r.by===n)).length;
+  const rows=names.map(n=>{
+    const r=day.find(x=>x.by===n),sc=sch?parseCell((sch.emps.find(e=>e.name===n)||{cells:[]}).cells[dd.getDate()-1]):{t:''};
+    const shift=sc.t==='w'?tf(sc.s)+'–'+tf(sc.e):'';
+    if(r){
+      const d=r.at?new Date(r.at):null,when=d?' · beküldve '+pad(d.getHours())+':'+pad(d.getMinutes()):'';
+      const note=r.shortage&&r.note;
+      return `<div class="rf-row rf-fin ${r.shortage?'rf-short':''}">${avatar(n)}<div class="rf-who"><b>${esc(n)}</b><small>${shift}${when}</small></div><div class="rf-val"><b>${ft(r.cash+r.card)}</b></div><div class="rf-sub"><span>Készpénz <b>${ft(r.cash)}</b></span><span>Kártya <b>${ft(r.card)}</b></span>${r.shortage?`<span class="bad">Hiány: ${ft(r.amount||0)}</span>`:'<span class="okk">Rendben</span>'}${note?`<em>${esc(r.note)}</em>`:''}</div></div>`;
+    }
+    return `<div class="rf-row rf-wait">${avatar(n)}<div class="rf-who"><b>${esc(n)}</b><small>${shift}</small></div><div class="rf-val"><small>még nincs pénzügyi zárás</small></div></div>`;
+  }).join('');
+  const label=cap(DAYLONG[dd.getDay()])+', '+MONS[dd.getMonth()]+' '+dd.getDate()+'.';
+  return `<div class="card reveal"><div class="ch"><span class="ico amber">${ic('wallet')}</span><div><h3>Pénzügyi zárások</h3><p>${done}/${names.length} leadva${isToday?'':' · '+dk}</p></div></div>
+  <div class="fin-day"><button data-act="finPrev" aria-label="Előző nap">${ic('left')}</button><b>${label}${isToday?' · ma':''}</b><button data-act="finNext" aria-label="Következő nap" ${isToday?'disabled':''}>${ic('right')}</button></div>
+  <div class="fin-sum"><span><b>${ft(cash)}</b><small>Készpénz</small></span><span><b>${ft(card)}</b><small>Bankkártya</small></span><span><b>${ft(cash+card)}</b><small>Összesen</small></span></div>
+  ${shN?`<div class="fin-alert">Hiány: ${shN} zárásnál, összesen ${ft(shSum)}</div>`:''}
+  <div class="rep-meta"><span>${st.fin.lastErr?`<span class="rep-bad">Nincs kapcsolat (${esc(st.fin.lastErr)})</span>`:st.fin.lastOk?'Frissítve: '+pad(new Date(st.fin.lastOk).getHours())+':'+pad(new Date(st.fin.lastOk).getMinutes()):'Kapcsolódás…'}</span>${isToday?'':`<button class="btn" data-act="finToday">Ma</button>`}<button class="btn" data-act="finRefresh">${ic('refresh')}Frissítés</button></div>
+  <div class="rf-list">${rows||'<p class="muted" style="margin:6px 0 0">Ezen a napon nincs műszakban senki.</p>'}</div></div>`;
+}
+function finNudgeHTML(){
+  if(!st.me||st.me===MANAGER||!finNeeded())return '';
+  return `<div class="card fin-nudge reveal"><span class="ico">${ic('wallet')}</span><p>A pénzügyi zárás (készpénz, bankkártya, hiány) még hiányzik.</p><button class="btn primary" data-act="goFin">Kitöltöm</button></div>`;
+}
+function renderFinance(){
+  const el=$('#view-finance');if(!el)return;
+  el.innerHTML=!st.me?pickMeHTML():(st.me===MANAGER?finMgrHTML():finStaffHTML());
+  if(st.me===MANAGER&&finDay()===todayKey())store.set('fin.seenAt',Date.now());
+  after(el);updateBadges();
+}
+function afterFinData(){if(st.tab==='finance'&&!finTyping())renderFinance();else updateBadges()}
+function finSetS(v){
+  const cEl=$('#finC'),kEl=$('#finK');if(cEl)st.fin.draft.c=cEl.value;if(kEl)st.fin.draft.k=kEl.value;
+  st.fin.draft.s=v;
+  const f=$('.fin-form');
+  if(f){f.outerHTML=finFormHTML(st.fin.draft);haptic(8);if(v==='short')setTimeout(()=>{const i=$('#finA');if(i)i.focus()},60)}
+  else renderFinance();
+}
+function finOpen(){
+  const e=finEntry(st.me);if(!e)return;
+  st.fin.open=!st.fin.open;
+  if(st.fin.open)st.fin.draft={c:fmtIn(e.cash),k:fmtIn(e.card),s:e.shortage?'short':'ok',a:e.amount?fmtIn(e.amount):'',n:e.note||''};
+  renderFinance();
+}
+function finShift(d){
+  const cur=dayFromKey(finDay());
+  if(d===0)st.fin.day=null;
+  else{cur.setDate(cur.getDate()+d);const k=dateKey(cur);st.fin.day=k>=todayKey()?null:k}
+  st.fin.list=(st.fin.outbox||[]).map(x=>Object.assign({id:x.id},x.doc));st.fin.seen=null;
+  renderFinance();refreshFin();
+}
+function finMerge(docs){
+  const ob=st.fin.outbox||[],ids={};ob.forEach(it=>{ids[it.id]=1});
+  const out=docs.filter(d=>!ids[d.id]);
+  ob.forEach(it=>out.push(Object.assign({id:it.id},it.doc)));
+  return out;
+}
+const finArgs=d=>({p_name:d.by,p_date:d.date,p_cash:d.cash,p_card:d.card,p_shortage:!!d.shortage,p_short_amount:d.shortage?d.amount:null,p_note:d.shortage?(d.note||null):null});
+let finFlushing=false;
+async function flushFinOutbox(){
+  if(finFlushing||!(st.fin.outbox||[]).length)return;
+  finFlushing=true;
+  try{
+    for(const it of (st.fin.outbox||[]).slice()){
+      try{
+        await sb('bz_submit_cash',finArgs(it.doc));
+        st.fin.outbox=st.fin.outbox.filter(x=>x.id!==it.id);store.set('fin.outbox',st.fin.outbox);
+      }catch(e){
+        if(e&&e.status>=400&&e.status<500){st.fin.outbox=st.fin.outbox.filter(x=>x.id!==it.id);store.set('fin.outbox',st.fin.outbox)}
+        else break;
+      }
+    }
+  }finally{finFlushing=false}
+}
+async function refreshFin(){
+  if(!st.me)return;
+  const dk=finDay();
+  try{
+    let rows;
+    if(st.me===MANAGER){if(!isPinOk())return;rows=await sb('bz_manager_cash',{p_pin:getPin(),p_date:dk})}
+    else{const r=await sb('bz_my_cash',{p_name:st.me,p_date:dk});rows=r?[r]:[]}
+    if(dk!==finDay())return;
+    const docs=(rows||[]).map(finMap);
+    if(st.me===MANAGER){
+      const key=d=>d.id+'@'+d.at;
+      if(st.fin.seen===null){st.fin.seen=new Set(docs.map(key))}
+      else{
+        const fresh=docs.filter(d=>!st.fin.seen.has(key(d)));
+        fresh.forEach(d=>st.fin.seen.add(key(d)));
+        fresh.forEach(d=>{if(d.by!==MANAGER&&d.date===todayKey()){
+          const m=d.by+' — Kp '+ft(d.cash)+', kártya '+ft(d.card)+(d.shortage?', HIÁNY '+ft(d.amount||0):'');
+          toast('Új pénzügyi zárás: '+m);haptic(d.shortage?[30,60,30,60,30]:[16,40,16]);notifyMgr(d.shortage?'Hiány a pénztárban':'Pénzügyi zárás',m)}});
+      }
+    }
+    st.fin.list=finMerge(docs);st.fin.lastOk=Date.now();st.fin.lastErr='';
+    flushFinOutbox();afterFinData();
+  }catch(e){st.fin.lastErr=(e&&e.message||'hiba').slice(0,60);if(st.tab==='finance'&&!finTyping())renderFinance()}
+}
+async function finSave(btn){
+  const d=st.fin.draft,cEl=$('#finC'),kEl=$('#finK');
+  if(!cEl||!kEl)return;
+  d.c=cEl.value;d.k=kEl.value;const aEl=$('#finA'),nEl=$('#finN');if(aEl)d.a=aEl.value;if(nEl)d.n=nEl.value;
+  if(!digits(d.c)||!digits(d.k)){toast('Add meg a készpénz és a bankkártya összegét (ha nem volt, írj 0-t).');return}
+  if(d.s!=='ok'&&d.s!=='short'){toast('Jelöld meg, hogy volt-e hiány.');return}
+  if(d.s==='short'&&!(toInt(d.a)>0)){toast('Add meg a hiány összegét.');return}
+  const doc={by:st.me,date:todayKey(),cash:toInt(d.c),card:toInt(d.k),shortage:d.s==='short',amount:d.s==='short'?toInt(d.a):null,note:d.s==='short'?(d.n||'').trim().slice(0,300):'',at:Date.now()};
+  const id=finId(doc.by,doc.date);
+  btn.disabled=true;
+  let ok=false;
+  try{await sb('bz_submit_cash',finArgs(doc));ok=true}
+  catch(e){if(e&&e.status>=400&&e.status<500){toast('Nem sikerült: '+(e.message||'hiba'));btn.disabled=false;return}}
+  st.fin.list=(st.fin.list||[]).filter(r=>!(r.by===doc.by&&r.date===doc.date)).concat([Object.assign({id},doc)]);
+  st.fin.outbox=(st.fin.outbox||[]).filter(x=>x.id!==id);
+  if(!ok)st.fin.outbox.push({id,doc});
+  store.set('fin.outbox',st.fin.outbox);
+  st.fin.open=false;st.fin.draft={};
+  const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);haptic(10);
+  toast(ok?'Pénzügyi zárás leadva, '+MANAGER+' látja':'Nincs net: elmentve, automatikusan elküldöm');
+  renderFinance();
+}
+document.addEventListener('input',e=>{
+  const id=e.target&&e.target.id,m={finC:'c',finK:'k',finA:'a',finN:'n'};
+  if(!id||!m[id])return;
+  st.fin.draft[m[id]]=e.target.value;
+  if(id==='finC'||id==='finK'){const t=$('#finT');if(t)t.textContent=ft(toInt(st.fin.draft.c)+toInt(st.fin.draft.k))}
+});
+document.addEventListener('focusout',e=>{
+  const id=e.target&&e.target.id,m={finC:'c',finK:'k',finA:'a'};
+  if(!id||!m[id])return;
+  const v=fmtIn(e.target.value);e.target.value=v;st.fin.draft[m[id]]=v;
+});
 /* ---- zárás-emlékeztető popup ---- */
 let remTimer=null;
 function scheduleCloseReminder(ms){clearTimeout(remTimer);remTimer=setTimeout(()=>showCloseReminder('open'),ms)}
@@ -1748,11 +1998,13 @@ function showCloseReminder(mode){
   try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
   const sc=todayShiftOf(st.me);
   const head=mode==='near'?'Közeleg a zárás':'Ne felejtsd el!';
-  const msg=mode==='near'
-    ?'Még nem jelentetted le a mai zárást. Írd be a <b>Forgalmat</b> és az <b>AR %-ot</b>, mielőtt zársz.'
-    :'A nap végén, <b>zárás előtt</b> le kell jelentened, hogyan zártál: <b>Forgalom (Ft)</b> + <b>AR (%)</b>.';
-  openModal(`<h3>${head}</h3><p style="font-size:16.5px;line-height:1.45">${msg}</p><p class="muted" style="margin-top:8px">Elég egyszer feltölteni, a Napi adatok fülön. Műszakod vége: ${tf(sc.e)}.</p>
-  <div class="btns" style="margin-top:16px"><button class="btn" data-act="modalClose">Később</button><button class="btn primary" data-act="goReport">Jelentés most</button></div>`);
+  const needAr=arNeeded(),needFin=finNeeded();
+  const parts=[];
+  if(needAr)parts.push('<b>Forgalom (Ft)</b> + <b>AR (%)</b> a Napi adatok fülön');
+  if(needFin)parts.push('<b>Pénzügyi zárás</b>: készpénz, bankkártya, hiány a Pénzügy fülön');
+  const msg=(mode==='near'?'Még nem töltötted ki a mai zárást: ':'A nap végén kötelező kitölteni: ')+parts.join(' és ')+'.';
+  openModal(`<h3>${head}</h3><p style="font-size:16.5px;line-height:1.45">${msg}</p><p class="muted" style="margin-top:8px">Műszakod vége: ${tf(sc.e)}.</p>
+  <div class="btns" style="margin-top:16px"><button class="btn" data-act="modalClose">Később</button>${needAr?'<button class="btn primary" data-act="goReport">AR + Forgalom</button>':''}${needFin?'<button class="btn primary" data-act="goFin">Pénzügyi zárás</button>':''}</div>`);
   haptic([12,40,12]);
 }
 function checkNearClose(){
@@ -1873,7 +2125,7 @@ async function refreshReports(){
       }
     }
     st.rep.list=repMerge(docs);st.rep.lastOk=Date.now();st.rep.lastErr='';
-    flushOutbox();afterRepData();
+    flushOutbox();afterRepData();refreshFin();
     if(!st.rep.synced){st.rep.synced=true;scheduleCloseReminder(2500)}
   }catch(e){st.rep.lastErr=(e&&e.message||'hiba').slice(0,60);updateRepMeta()}
 }
@@ -2065,6 +2317,14 @@ document.addEventListener('click',ev=>{
     case 'modalClose':closeModal();break;
     case 'repOpen':st.rep.open=!st.rep.open;renderDaily();setTimeout(()=>{const i=$('#repF');if(i)i.focus()},60);break;
     case 'repSave':repSave(t);break;
+    case 'goFin':closeModal();setTab('finance');setTimeout(()=>{const i=$('#finC');if(i)i.focus()},450);break;
+    case 'finS':finSetS(t.dataset.v);break;
+    case 'finSave':finSave(t);break;
+    case 'finOpen':finOpen();break;
+    case 'finPrev':finShift(-1);break;
+    case 'finNext':finShift(1);break;
+    case 'finToday':finShift(0);break;
+    case 'finRefresh':refreshFin().then(()=>toast('Frissítve'));break;
     case 'goReport':closeModal();setTab('daily');setTimeout(()=>{const i=$('#repF');if(i)i.focus()},450);break;
     case 'repRefresh':refreshReports().then(()=>{loadBootstrap();toast('Frissítve')});break;
     case 'samukaNext':samukaSay();break;
@@ -2126,7 +2386,7 @@ function tick(){
   tickClock();
   if(st.tab==='schedule'&&st.sub==='mine'){tickToday()}
   if(st.tab==='daily'&&st.me&&!st.rep.open&&!repTyping())renderDaily();
-  flushOutbox();
+  flushOutbox();flushFinOutbox();
   checkNearClose();
   updateBadges();
 }
