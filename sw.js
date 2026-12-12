@@ -1,5 +1,5 @@
 /* Beosztás – service worker: offline héj + push értesítések */
-const CACHE = 'bz-v3';
+const CACHE = 'bz-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
