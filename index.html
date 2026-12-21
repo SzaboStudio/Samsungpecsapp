@@ -885,24 +885,24 @@ html[data-season="winter"] body{background:
   radial-gradient(ellipse 700px 600px at 100% 90%,rgba(255,208,103,.07),transparent 55%),
   var(--bg);background-attachment:fixed}
 /* hero */
-html[data-season="winter"] .hero{background:linear-gradient(165deg,#031510 0%,#0b3a2c 48%,#6f1426 100%);padding:16px 20px 56px;border-radius:0 0 40px 40px;box-shadow:0 22px 50px -22px rgba(0,0,0,.9)}
+html[data-season="winter"] .hero{background:linear-gradient(180deg,#050a28 0%,#0e1d5c 42%,#2a4696 76%,#6f70b0 100%);padding:16px 20px 74px;border-radius:0 0 40px 40px;box-shadow:0 22px 50px -22px rgba(0,0,0,.9)}
 html[data-season="winter"] .hero::before{background-image:radial-gradient(rgba(255,240,200,.35) 1.2px,transparent 1.5px);opacity:.35}
-html[data-season="winter"] .hero .a1{background:#1fb37a;opacity:.38}
-html[data-season="winter"] .hero .a2{background:#ff4d63;opacity:.28}
-html[data-season="winter"] .hero .a3{background:#ffd067;opacity:.2}
+html[data-season="winter"] .hero .a1{background:#22d4a4;opacity:.3}
+html[data-season="winter"] .hero .a2{background:#7b5cff;opacity:.34}
+html[data-season="winter"] .hero .a3{background:#ff8fc0;opacity:.16}
 html[data-season="winter"] .sam-wm{filter:drop-shadow(0 0 12px rgba(255,220,150,.55))}
-html[data-season="winter"] .hero-in{padding-top:44px}
+html[data-season="winter"] .hero-in{padding-top:16px}
 html[data-season="winter"] .who{background:#0f2b22;border:1px solid rgba(255,230,170,.28)}
 html[data-season="winter"] #clock{background:linear-gradient(180deg,#fff 20%,#ffe3a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(255,190,90,.35))}
 html[data-season="winter"] #clock i{-webkit-text-fill-color:#ffd067}
 html[data-season="winter"] #dateline{color:#ffeccb}
 .garland{position:absolute;left:0;right:0;top:0;height:64px;width:100%;z-index:3;pointer-events:none;display:none}
-html[data-season="winter"] .garland{display:block}
+html[data-season="winter"] .garland{display:none}
 .garland .wire{fill:none;stroke:#0c0f0e;stroke-width:2.2;stroke-linecap:round}
 .garland .bulb{animation:bulb 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .garland .halo{animation:bulb 2.4s ease-in-out infinite}
 @keyframes bulb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
-.orn{position:absolute;top:34px;z-index:1;width:0;pointer-events:none;display:none;transform-origin:50% 0;animation:swing 4.2s ease-in-out infinite}
+.orn{position:absolute;top:0;z-index:1;width:0;pointer-events:none;display:none;transform-origin:50% 0;animation:swing 4.2s ease-in-out infinite}
 html[data-season="winter"] .orn{display:block}
 .orn::before{content:'';position:absolute;left:-.5px;top:0;width:1px;height:var(--len,26px);background:rgba(255,235,190,.55)}
 .orn i{position:absolute;left:calc(var(--s,22px) / -2);top:var(--len,26px);width:var(--s,22px);height:var(--s,22px);border-radius:50%;
@@ -910,8 +910,22 @@ html[data-season="winter"] .orn{display:block}
   box-shadow:0 6px 14px -4px rgba(0,0,0,.6),0 0 14px -2px var(--c)}
 .orn i::before{content:'';position:absolute;left:50%;top:-4px;width:8px;height:5px;margin-left:-4px;border-radius:2px;background:#ffd067}
 @keyframes swing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
-.pines{position:absolute;left:0;right:0;bottom:-1px;height:64px;width:100%;z-index:2;pointer-events:none;display:none}
+.pines{position:absolute;left:0;right:0;bottom:-1px;top:0;height:100%;width:100%;z-index:1;pointer-events:none;display:none}
 html[data-season="winter"] .pines{display:block}
+.x-sp{animation:xTw 2.4s ease-in-out infinite}
+@keyframes xTw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.45);opacity:.35}}
+.x-moon{animation:xMoon 6s ease-in-out infinite}
+@keyframes xMoon{0%,100%{opacity:1}50%{opacity:.88}}
+.x-win{animation:xFlick 3.4s ease-in-out infinite}.x-win.w2{animation-delay:1.1s}
+@keyframes xFlick{0%,100%{opacity:1}45%{opacity:.78}60%{opacity:.95}80%{opacity:.7}}
+.x-sm{opacity:0;animation:xSmoke 5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.x-sm.s2{animation-delay:1.7s}.x-sm.s3{animation-delay:3.4s}
+@keyframes xSmoke{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.75}100%{opacity:0;transform:translate(14px,-34px) scale(2.4)}}
+.x-sleigh{animation:xSleigh 26s linear 3s infinite;transform:translate(-120px,175px) scale(.5)}
+@keyframes xSleigh{0%{transform:translate(-120px,178px) scale(.5) rotate(-7deg)}22%{transform:translate(110px,134px) scale(.52) rotate(-4deg)}40%{transform:translate(262px,102px) scale(.56) rotate(0)}58%{transform:translate(420px,112px) scale(.56) rotate(5deg)}62%,100%{transform:translate(520px,125px) scale(.56) rotate(5deg)}}
+.x-bob{animation:xBob2 1.2s ease-in-out infinite}
+@keyframes xBob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.x-nose{animation:xTw 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .xmas-chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px 8px 10px;border-radius:999px;font-weight:800;font-size:13.5px;color:#2b1600;
   background:linear-gradient(110deg,#ffd067,#ffb347 55%,#ffe29a);box-shadow:0 10px 26px -10px rgba(255,190,80,.75),0 0 0 1px rgba(255,255,255,.35) inset;position:relative;overflow:hidden;animation:chipIn .8s .5s cubic-bezier(.3,1.5,.5,1) both}
 .xmas-chip::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);animation:chipShine 4.5s 1.5s ease-in-out infinite}
@@ -1063,6 +1077,14 @@ html[data-season="winter"] #splash .sp-flash{background:radial-gradient(circle,#
 .pl-mini span{display:grid;gap:1px}.pl-mini small{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.15}.pl-mini b{font-size:13.5px;font-weight:800}
 .pl-miss{color:var(--vac);font-weight:700;font-size:13px}
 .dock-in .dtab{font-size:10.5px}
+.fin-ok{display:flex;align-items:center;gap:10px;flex-basis:100%;margin-top:8px;padding:11px 14px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--gold) 70%,transparent);background:color-mix(in srgb,var(--gold) 8%,transparent);color:var(--ink);font-weight:700;font-size:14px;text-align:left;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .25s}
+.fin-ok:active{transform:scale(.97)}
+.fin-ok-box{width:26px;height:26px;border-radius:9px;border:2px solid var(--gold);display:grid;place-items:center;flex:none;color:transparent;transition:all .3s cubic-bezier(.3,1.6,.5,1)}
+.fin-ok-box .ic{width:16px;height:16px;stroke-width:3}
+.fin-ok.on{border-style:solid;border-color:color-mix(in srgb,var(--rest) 60%,transparent);background:color-mix(in srgb,var(--rest) 14%,transparent);color:var(--rest)}
+.fin-ok.on .fin-ok-box{background:var(--rest);border-color:var(--rest);color:#04150d}
+.fin-booked{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font-weight:800;font-size:13.5px}
+.fin-booked .ic{width:17px;height:17px;flex:none;margin-top:1px}.fin-booked small{display:block;font-weight:600;opacity:.9;margin-top:2px}
 .dlock{position:absolute;top:5px;left:calc(50% + 7px);width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);border:1.5px solid var(--surface)}
 .dlock .ic{width:9px;height:9px;stroke-width:3}
 .hm-tile.locked{opacity:.88}.hm-tile.locked .hm-ico{filter:saturate(.4)}
@@ -1097,7 +1119,7 @@ html[data-season="winter"] #splash .sp-flash{background:radial-gradient(circle,#
     </div>
     <div class="bigclock"><div id="clock" aria-label="Pontos idő"></div><div id="dateline"></div></div><div class="xmas-chip" id="xmasChip" hidden></div>
   </div>
-  <svg class="pines" id="pines" viewBox="0 0 412 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg class="pines" id="pines" viewBox="0 0 412 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </header>
 <div class="ticker" id="ticker" hidden aria-label="Aktuális ösztönző"></div>
 
@@ -1437,29 +1459,63 @@ function initSnow(id,n){
 /* ---------- Christmas scene ---------- */
 function xmasScene(){
   const g=document.getElementById('garland'),o=document.getElementById('orns'),pn=document.getElementById('pines');
-  if(g&&!g.dataset.done){
-    g.dataset.done=1;
-    const cols=['#ff4d63','#ffd067','#62e6a6','#6ec8ff','#ff9fb4'],W=412,n=4;let h='',bulbs='';
-    for(let i=0;i<n;i++){
-      const x0=i*W/n,x1=(i+1)*W/n,cx=(x0+x1)/2,y0=-2,cy=30;
-      h+=`<path class="wire" d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y0}"/>`;
-      for(let k=1;k<=4;k++){
-        const t=k/5,x=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y0,c=cols[(i*4+k)%cols.length],d=((i*4+k)%5)*.45;
-        bulbs+=`<g><circle class="halo" style="animation-delay:${d}s" cx="${x.toFixed(1)}" cy="${(y+7).toFixed(1)}" r="9" fill="${c}" opacity=".28"/><rect x="${(x-1.6).toFixed(1)}" y="${(y+1).toFixed(1)}" width="3.2" height="4" fill="#111"/><ellipse class="bulb" style="animation-delay:${d}s" cx="${x.toFixed(1)}" cy="${(y+9).toFixed(1)}" rx="3.8" ry="5.4" fill="${c}"/></g>`;
-      }
-    }
-    g.innerHTML=h+bulbs;
-  }
   if(o&&!o.dataset.done){
     o.dataset.done=1;
-    const L=[[40,'#e0233b',20,18],[68,'#ffd067',26,92],[88,'#62e6a6',22,120]];
+    const L=[[36,'#e0233b',20,22],[79,'#ffd067',26,92],[93,'#62e6a6',22,128]];
     o.innerHTML=L.map(([x,c,s,l],i)=>`<span class="orn" style="left:${x}%;--c:${c};--s:${s}px;--len:${l}px;animation-delay:${-i*1.3}s"><i></i></span>`).join('');
   }
   if(pn&&!pn.dataset.done){
     pn.dataset.done=1;
-    const tree=(x,h,w,c)=>`<path d="M${x} ${64-h} L${x+w/2} 64 L${x-w/2} 64Z" fill="${c}"/><path d="M${x} ${64-h*.72} L${x+w*.42} ${64-h*.2} L${x-w*.42} ${64-h*.2}Z" fill="${c}"/>`;
-    let t='';[[16,34,22],[44,48,30],[70,28,18],[318,30,20],[350,50,32],[384,34,22]].forEach(([x,h,w],i)=>t+=tree(x,h,w,i%2?'#0a2a20':'#07201a'));
-    pn.innerHTML=`<path d="M0 64V46Q60 34 120 46T240 44T360 46T412 40V64Z" fill="#e9f2ee" opacity=".92"/>${t}<path d="M0 64V54Q80 44 160 54T330 52T412 50V64Z" fill="#fff"/>`;
+    const spark=(x,y,r,c,d)=>`<path class="x-sp" style="animation-delay:${d}s;transform-origin:${x}px ${y}px" d="M${x} ${y-r} Q${x+r*.15} ${y-r*.15} ${x+r} ${y} Q${x+r*.15} ${y+r*.15} ${x} ${y+r} Q${x-r*.15} ${y+r*.15} ${x-r} ${y} Q${x-r*.15} ${y-r*.15} ${x} ${y-r}Z" fill="${c}"/>`;
+    const tier=(x,y,w,h,c,sn)=>`<path d="M${x} ${y-h} L${x+w/2} ${y} L${x-w/2} ${y}Z" fill="${c}"/><path d="M${x} ${y-h} L${x+w*.34} ${y-h*.42} Q${x+w*.12} ${y-h*.52} ${x} ${y-h*.4} Q${x-w*.12} ${y-h*.52} ${x-w*.34} ${y-h*.42}Z" fill="${sn}"/>`;
+    const pine=(x,base,h,w,c,sn)=>{let o=`<rect x="${x-w*.05}" y="${base-h*.12}" width="${w*.1}" height="${h*.12}" fill="#2a1a14"/>`;
+      for(let i=0;i<4;i++){const f=i/4;o+=tier(x,base-h*.1-h*.2*i*1.05,w*(1-f*.5),h*(.42-f*.06),c,sn)}return o};
+    const far=(x,base,h,w)=>`<path d="M${x} ${base-h} L${x+w/2} ${base} L${x-w/2} ${base}Z" fill="#14307a" opacity=".85"/>`;
+    let farRow='';for(let x=-4;x<430;x+=17)farRow+=far(x+((x*7)%5),292-((x*3)%6),26+((x*5)%12),13);
+    pn.innerHTML=`<defs>
+      <radialGradient id="gMoon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf0"/><stop offset=".7" stop-color="#ffefc0"/><stop offset="1" stop-color="#f7dc9c"/></radialGradient>
+      <radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset=".45" stop-color="#8fb0ff" stop-opacity=".18"/><stop offset="1" stop-color="#8fb0ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gHor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb98f" stop-opacity=".5"/><stop offset="1" stop-color="#ffb98f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gMt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46609f"/><stop offset="1" stop-color="#1c2f78"/></linearGradient>
+      <linearGradient id="gMt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4890"/><stop offset="1" stop-color="#162766"/></linearGradient>
+      <linearGradient id="gSn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#b9cdee"/></linearGradient>
+      <radialGradient id="gLight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <filter id="fBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      <g id="rd"><ellipse cx="0" cy="0" rx="9" ry="4.2" fill="#7a5240"/><path d="M6 -2 Q12 -8 13 -11 L16 -10 Q15 -4 9 2Z" fill="#7a5240"/><ellipse cx="16" cy="-11" rx="4.2" ry="2.7" transform="rotate(-22 16 -11)" fill="#8a604b"/><circle cx="20" cy="-10" r="1.5" fill="#ff4d63"/><circle class="x-nose" cx="20" cy="-10" r="3.6" fill="#ff4d63" opacity=".4"/>
+        <path d="M14 -13 L12 -20 M12 -20 L9 -22 M12 -20 L14 -24 M17 -13 L18 -20 M18 -20 L21 -22" stroke="#d9b48c" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <path d="M5 3 L14 7 M3 3 L8 10 M-5 3 L-12 8 M-3 3 L-8 10" stroke="#5a3a2c" stroke-width="1.7" stroke-linecap="round"/><circle cx="-10" cy="-2" r="1.6" fill="#fff"/></g>
+    </defs>
+    <ellipse cx="206" cy="268" rx="290" ry="80" fill="url(#gHor)"/>
+    <g class="x-moon"><circle cx="262" cy="112" r="78" fill="url(#gHalo)"/><circle cx="262" cy="112" r="22" fill="url(#gMoon)"/><circle cx="255" cy="108" r="4" fill="#ecd9a2" opacity=".55"/><circle cx="268" cy="118" r="3" fill="#ecd9a2" opacity=".5"/><circle cx="266" cy="104" r="2" fill="#ecd9a2" opacity=".45"/></g>
+    ${spark(180,60,5,'#fff6d0',.2)}${spark(60,40,4,'#fff',1.1)}${spark(120,30,3,'#cfe0ff',.6)}${spark(350,48,4,'#fff6d0',1.6)}${spark(390,92,3,'#fff',.9)}
+    <path d="M0 262 L34 236 L62 252 L112 206 L156 250 L204 226 L256 256 L308 214 L358 244 L412 222 V340 H0Z" fill="url(#gMt)"/>
+    <path d="M112 206 L98 224 L106 221 L112 229 L119 221 L127 225Z M308 214 L296 230 L303 228 L308 235 L315 228 L322 231Z M34 236 L26 246 L32 244 L36 249 L42 244Z" fill="#dce9ff" opacity=".9"/>
+    <path d="M0 292 Q60 262 140 280 T280 272 T412 268 V340 H0Z" fill="url(#gMt2)"/>
+    ${farRow}
+    <path d="M150 340 Q250 296 412 294 V340Z" fill="url(#gSn)" opacity=".95"/>
+    <g class="x-cabin">
+      <ellipse cx="322" cy="302" rx="52" ry="9" fill="url(#gLight)"/>
+      <rect x="300" y="272" width="44" height="28" rx="1.5" fill="#6b4430"/><path d="M300 280h44M300 288h44M300 295h44" stroke="#4d2f20" stroke-width=".8" opacity=".7"/>
+      <rect x="335" y="250" width="7" height="16" fill="#8a7a78"/><rect x="334" y="248" width="9" height="3.4" rx="1" fill="#e7f0ff"/>
+      <path d="M293 274 L322 249 L351 274Z" fill="#9db4dc"/><path d="M296 272 L322 251 L348 272 Q338 266 322 265 Q306 266 296 272Z" fill="#f2f7ff"/>
+      <rect class="x-win" x="304" y="278" width="10" height="9" rx="1" fill="#ffd27a"/><rect class="x-win w2" x="330" y="278" width="10" height="9" rx="1" fill="#ffd27a"/>
+      <rect class="x-win" x="304" y="278" width="10" height="9" fill="#ffd27a" filter="url(#fBlur)" opacity=".8"/><rect class="x-win w2" x="330" y="278" width="10" height="9" fill="#ffd27a" filter="url(#fBlur)" opacity=".8"/>
+      <path d="M309 278v9M304 282.5h10M335 278v9M330 282.5h10" stroke="#8b5a32" stroke-width=".8"/>
+      <path d="M318 299v-12a4 4 0 0 1 8 0v12Z" fill="#3a2418"/><circle cx="324" cy="293" r=".9" fill="#ffd27a"/>
+      <circle class="x-sm" cx="338.5" cy="246" r="3" fill="#dbe6ff"/><circle class="x-sm s2" cx="338.5" cy="246" r="3" fill="#dbe6ff"/><circle class="x-sm s3" cx="338.5" cy="246" r="3" fill="#dbe6ff"/>
+    </g>
+    <path d="M0 340 V300 Q70 276 160 296 Q250 316 330 304 Q380 298 412 304 V340Z" fill="url(#gSn)"/>
+    <path d="M0 340 V318 Q120 304 240 318 T412 316 V340Z" fill="#e8f1ff" opacity=".7"/>
+    ${spark(70,314,3.2,'#fff',.3)}${spark(150,322,2.6,'#fff',1.3)}${spark(236,312,3,'#fff',.8)}${spark(300,322,2.4,'#fff',1.9)}${spark(380,318,3,'#fff',.5)}
+    ${pine(10,338,150,46,'#0d3a3f','#e4f0ff')}${pine(40,342,92,30,'#0b3238','#e4f0ff')}${pine(406,338,140,44,'#0d3a3f','#e4f0ff')}${pine(386,344,84,28,'#0b3238','#e4f0ff')}
+    <g class="x-sleigh"><g class="x-bob">
+      <g class="x-trail">${spark(-52,-4,3.4,'#ffe9a8',0)}${spark(-66,2,2.6,'#fff3c8',.3)}${spark(-80,-6,2.2,'#ffe9a8',.6)}${spark(-94,0,1.8,'#fff',.9)}</g>
+      <path d="M-30 -2 Q-34 -12 -22 -12 L-8 -12 Q-10 -4 -4 2 Q-16 8 -30 4Z" fill="#b01f35" stroke="#ffd067" stroke-width=".9"/>
+      <path d="M-38 8 Q-18 13 2 8 Q7 6 5 1" stroke="#ffd067" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="-26" cy="-14" r="6.5" fill="#5a3a2c"/><ellipse cx="-15" cy="-10" rx="4.4" ry="4.8" fill="#d92b3f"/><circle cx="-14" cy="-16.5" r="3.1" fill="#ffd9c2"/><path d="M-17 -18 Q-13 -27 -8 -21 Q-11 -19 -11 -18Z" fill="#d92b3f"/><circle cx="-8" cy="-21" r="1.7" fill="#fff"/>
+      <path d="M0 -8 Q22 -6 42 -2" stroke="#e8c48a" stroke-width=".8" fill="none"/>
+      <use href="#rd" x="24" y="2"/><use href="#rd" x="56" y="0"/>
+    </g></g>`;
   }
 }
 function xmasCountdown(){
@@ -2028,7 +2084,7 @@ function afterRepData(){if(st.tab==='daily'&&!repTyping())renderDaily();else upd
 st.fin={list:[],open:false,seen:null,draft:{},day:null,outbox:store.get('fin.outbox',[]),lastOk:0,lastErr:''};
 st.fin.list=st.fin.outbox.map(x=>Object.assign({id:x.id},x.doc));
 const finId=(n,d)=>n+'_'+d+'_fin';
-const finMap=r=>({id:finId(r.by,r.date),by:r.by,date:r.date,cash:+r.cash,card:+r.card,shortage:!!r.shortage,amount:r.amount==null?null:+r.amount,note:r.note||'',at:r.at});
+const finMap=r=>({id:finId(r.by,r.date),by:r.by,date:r.date,cash:+r.cash,card:+r.card,shortage:!!r.shortage,amount:r.amount==null?null:+r.amount,note:r.note||'',at:r.at,ok:r.ok||null,okby:r.okby||''});
 const digits=v=>String(v==null?'':v).replace(/[^\d]/g,'');
 const fmtIn=v=>{const d=digits(v);return d?String(parseInt(d,10)).replace(/\B(?=(\d{3})+(?!\d))/g,' '):''};
 const toInt=v=>{const d=digits(v);return d?parseInt(d,10):0};
@@ -2076,6 +2132,8 @@ function finStateHTML(r){
     ?`<div class="fin-state short">${ic('alert')}<div>Hiány: ${ft(r.amount||0)}${r.note?`<small>${esc(r.note)}</small>`:''}</div></div>`
     :`<div class="fin-state ok">${ic('check')}<div>Minden rendben, nem volt hiány</div></div>`;
 }
+const okTime=r=>{const d=new Date(r.ok);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const finBooked=r=>r&&r.ok?`<div class="fin-booked">${ic('check')}<div>Könyvelve<small>${esc(r.okby||'Üzletvezető')} láttamozta · ${okTime(r)}</small></div></div>`:'';
 function finStaffHTML(){
   const sc=todayShiftOf(st.me),entry=finEntry(st.me);
   const ob=(st.fin.outbox||[]).length;
@@ -2087,10 +2145,10 @@ function finStaffHTML(){
   let tag,body;
   if(entry){
     const pending=(st.fin.outbox||[]).some(x=>x.id===finId(entry.by,entry.date));
-    tag=`<span class="tag ${pending?'warn':'p'}">${pending?'Küldés vár':ic('check')+'Leadva'}</span>`;
+    tag=`<span class="tag ${pending?'warn':'p'}">${pending?'Küldés vár':entry.ok?ic('check')+'Könyvelve':ic('check')+'Leadva'}</span>`;
     body=st.fin.open?finFormHTML(st.fin.draft)
       :`<div class="fin-kv"><span><b>${ft(entry.cash)}</b><small>Készpénz</small></span><span><b>${ft(entry.card)}</b><small>Bankkártya</small></span></div>
-        ${finStateHTML(entry)}<button class="rep-edit" data-act="finOpen">${ic('edit')}Szerkesztés</button>`;
+        ${finStateHTML(entry)}${finBooked(entry)}${entry.ok?'':`<button class="rep-edit" data-act="finOpen">${ic('edit')}Szerkesztés</button>`}`;
   }else{
     tag=`<span class="tag ${due?'warn':'n'}">${due?'Esedékes':'Ma este'}</span>`;
     body=finFormHTML(st.fin.draft);
@@ -2116,12 +2174,12 @@ function finMgrHTML(){
     if(r){
       const d=r.at?new Date(r.at):null,when=d?' · beküldve '+pad(d.getHours())+':'+pad(d.getMinutes()):'';
       const note=r.shortage&&r.note;
-      return `<div class="rf-row rf-fin ${r.shortage?'rf-short':''}">${avatar(n)}<div class="rf-who"><b>${esc(n)}</b><small>${shift}${when}</small></div><div class="rf-val"><b>${ft(r.cash+r.card)}</b></div><div class="rf-sub"><span>Készpénz <b>${ft(r.cash)}</b></span><span>Kártya <b>${ft(r.card)}</b></span>${r.shortage?`<span class="bad">Hiány: ${ft(r.amount||0)}</span>`:'<span class="okk">Rendben</span>'}${note?`<em>${esc(r.note)}</em>`:''}</div></div>`;
+      return `<div class="rf-row rf-fin ${r.shortage?'rf-short':''}">${avatar(n)}<div class="rf-who"><b>${esc(n)}</b><small>${shift}${when}</small></div><div class="rf-val"><b>${ft(r.cash+r.card)}</b></div><div class="rf-sub"><span>Készpénz <b>${ft(r.cash)}</b></span><span>Kártya <b>${ft(r.card)}</b></span>${r.shortage?`<span class="bad">Hiány: ${ft(r.amount||0)}</span>`:'<span class="okk">Rendben</span>'}${note?`<em>${esc(r.note)}</em>`:''}</div><button class="fin-ok ${r.ok?'on':''}" data-act="finOk" data-n="${esc(n)}" data-d="${dk}" aria-pressed="${!!r.ok}"><span class="fin-ok-box">${ic('check')}</span><span>${r.ok?'Könyvelve · '+okTime(r)+' (visszavonás)':'Könyveltem — láttamozás'}</span></button></div>`;
     }
     return `<div class="rf-row rf-wait">${avatar(n)}<div class="rf-who"><b>${esc(n)}</b><small>${shift}</small></div><div class="rf-val"><small>még nincs pénzügyi zárás</small></div></div>`;
   }).join('');
   const label=cap(DAYLONG[dd.getDay()])+', '+MONS[dd.getMonth()]+' '+dd.getDate()+'.';
-  return `<div class="card reveal"><div class="ch"><span class="ico amber">${ic('wallet')}</span><div><h3>Pénzügyi zárások</h3><p>${done}/${names.length} leadva${isToday?'':' · '+dk}</p></div></div>
+  return `<div class="card reveal"><div class="ch"><span class="ico amber">${ic('wallet')}</span><div><h3>Pénzügyi zárások</h3><p>${done}/${names.length} leadva · ${day.filter(r=>r.ok).length}/${day.length} könyvelve${isToday?'':' · '+dk}</p></div></div>
   <div class="fin-day"><button data-act="finPrev" aria-label="Előző nap">${ic('left')}</button><b>${label}${isToday?' · ma':''}</b><button data-act="finNext" aria-label="Következő nap" ${isToday?'disabled':''}>${ic('right')}</button></div>
   <div class="fin-sum"><span><b>${ft(cash)}</b><small>Készpénz</small></span><span><b>${ft(card)}</b><small>Bankkártya</small></span><span><b>${ft(cash+card)}</b><small>Összesen</small></span></div>
   ${shN?`<div class="fin-alert">Hiány: ${shN} zárásnál, összesen ${ft(shSum)}</div>`:''}
@@ -2205,6 +2263,17 @@ async function refreshFin(){
     st.fin.list=finMerge(docs);st.fin.lastOk=Date.now();st.fin.lastErr='';
     flushFinOutbox();afterFinData();
   }catch(e){st.fin.lastErr=(e&&e.message||'hiba').slice(0,60);if(st.tab==='finance'&&!finTyping())renderFinance()}
+}
+async function finApprove(name,date){
+  if(!mgrOnly())return;
+  const r=(st.fin.list||[]).find(x=>x.by===name&&x.date===date);if(!r)return;
+  const was=r.ok,wasBy=r.okby,want=!was;haptic(want?[12,40,12]:8);
+  r.ok=want?Date.now():null;r.okby=want?MANAGER:'';renderFinance();
+  try{
+    const res=await sb('bz_approve_cash',{p_pin:getPin(),p_emp:name,p_date:date,p_approved:want});
+    r.ok=(res&&res.ok)||null;r.okby=(res&&res.okby)||'';renderFinance();
+    toast(want?'Könyvelve. '+firstName(name)+' értesítést kapott.':'Könyvelés visszavonva.');
+  }catch(e){r.ok=was;r.okby=wasBy;renderFinance();toast('Nem sikerült: '+((e&&e.message)||'hiba'))}
 }
 async function finSave(btn){
   const d=st.fin.draft,cEl=$('#finC'),kEl=$('#finK');
@@ -2721,7 +2790,7 @@ function homeStatus(){
   let fin,rep;
   if(mgr){
     const nf=(st.fin.list||[]).filter(r=>r.date===dk).length,nr=(st.rep.list||[]).filter(r=>r.kind==='close'&&r.date===dk&&r.by!==MANAGER).length;
-    fin={k:nf?'ok':'none',t:nf?nf+' zárás ma':'Még nincs mai zárás'};rep={k:nr?'ok':'none',t:nr?nr+' jelentés ma':'Még nincs jelentés'};
+    const nb=(st.fin.list||[]).filter(r=>r.date===dk&&!r.ok).length;fin={k:nb?'warn':nf?'ok':'none',t:nb?nb+' könyvelésre vár':nf?'Mind könyvelve':'Még nincs mai zárás'};rep={k:nr?'ok':'none',t:nr?nr+' jelentés ma':'Még nincs jelentés'};
   }else{
     const works=todayShiftOf(st.me).t==='w';
     fin=!works?{k:'none',t:'Ma nem kell'}:finNeeded()?{k:'warn',t:'Kitöltés szükséges'}:{k:'ok',t:'Elküldve'};
@@ -2788,6 +2857,7 @@ document.addEventListener('click',ev=>{
     case 'goFin':closeModal();setTab('finance');setTimeout(()=>{const i=$('#finC');if(i)i.focus()},450);break;
     case 'finS':finSetS(t.dataset.v);break;
     case 'finSave':finSave(t);break;
+    case 'finOk':finApprove(t.dataset.n,t.dataset.d);break;
     case 'finOpen':finOpen();break;
     case 'finPrev':finShift(-1);break;
     case 'finNext':finShift(1);break;
